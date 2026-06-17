@@ -1,7 +1,11 @@
 # Submission Form Pack
 
 Updated: 2026-06-17
-Status: final local copy for DeepSurge submission, not submitted yet
+Status: submitted on DeepSurge
+
+DeepSurge project URL:
+
+`https://www.deepsurge.xyz/projects/4df8ffa9-993e-401e-b759-2eab409a6fb6`
 
 ## Project Title
 
@@ -88,4 +92,4 @@ npm run check
 
 ## Approval Boundary
 
-This pack is not submitted yet. The Sui testnet wallet/faucet/transaction proof was explicitly approved and completed. The final video is fixed locally. For final submission, create or paste the public GitHub repository URL, hosted demo URL, and unlisted/public video URL. OAuth, social posting, additional testnet transactions, and mainnet transactions are not required for this submission.
+This pack has been submitted on DeepSurge. The Sui testnet wallet/faucet/transaction proof was explicitly approved and completed. The final video is fixed locally and hosted through GitHub Pages. OAuth, social posting, additional testnet transactions, and mainnet transactions were not required for this submission.

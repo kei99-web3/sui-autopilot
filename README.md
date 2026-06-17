@@ -4,6 +4,12 @@ Policy-bound DeFAI agent for Sui Overflow 2026 / Agentic Web.
 
 Sui Autopilot lets DAO and DeFi operators delegate a small treasury job to an AI agent. The agent completes the job only if it stays inside policy, records the execution as Sui-style objects and PTB commands, and stops unsafe cases as escalation objects.
 
+DeepSurge project page:
+
+```text
+https://www.deepsurge.xyz/projects/4df8ffa9-993e-401e-b759-2eab409a6fb6
+```
+
 ## For Judges: 90-Second Path
 
 1. Open `demo/index.html`.
