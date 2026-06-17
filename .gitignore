@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.secret
+.sui_autopilot_testnet_wallet.json
+package-lock.json
