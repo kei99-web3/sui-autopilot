@@ -17,6 +17,7 @@ This folder is prepared as the minimal public repository bundle for Sui Autopilo
 - `src/policy_schema.json`
 - `move/agentops_defai_ops.move`
 - `proof/sui_testnet_proof.json`
+- `media/sui_autopilot_logo.png`
 - `media/sui_autopilot_judge_video_60s.mp4`
 - `docs/JUDGING_REQUIREMENTS.md`
 - `docs/SCOPE_AND_DEPLOYMENT.md`

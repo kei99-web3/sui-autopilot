@@ -31,19 +31,19 @@ The final 60-second video uses the real judge-facing HTML demo screen, cursor/fo
 
 Video URL placeholder for the submission form:
 
-`[PASTE_UNLISTED_VIDEO_URL_HERE]`
+`https://kei99-web3.github.io/sui-autopilot/media/sui_autopilot_judge_video_60s.mp4`
 
 ## Repository URL
 
 Public GitHub URL placeholder:
 
-`[PASTE_PUBLIC_GITHUB_REPO_URL_HERE]`
+`https://github.com/kei99-web3/sui-autopilot`
 
 ## Demo URL
 
 Hosted demo URL placeholder:
 
-`[PASTE_HOSTED_DEMO_URL_HERE]`
+`https://kei99-web3.github.io/sui-autopilot/demo/`
 
 ## Track Fit
 
