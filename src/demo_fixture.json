@@ -1,0 +1,239 @@
+{
+  "project": "Policy-Bound DeFAI Operations Agent on Sui",
+  "network": "mock-only",
+  "externalActions": "none",
+  "objectHistory": [
+    {
+      "object": "AgentPolicy",
+      "id": "policy_0xA11CE",
+      "version": 1,
+      "digest": "dgst_policy_1",
+      "event": "created_policy"
+    },
+    {
+      "object": "AgentCapability",
+      "id": "cap_0xA11CE",
+      "version": 7,
+      "digest": "dgst_cap_7",
+      "event": "delegated_bounded_authority"
+    },
+    {
+      "object": "SharedTaskBoard",
+      "id": "task_0xB0ARD",
+      "version": 12,
+      "digest": "dgst_task_12",
+      "event": "opened_shared_agent_task"
+    },
+    {
+      "object": "RiskRegistry",
+      "id": "risk_0xSAFE",
+      "version": 4,
+      "digest": "dgst_risk_4",
+      "event": "registered_risk_rules"
+    }
+  ],
+  "receiptStore": [
+    {
+      "id": "receipt_in_policy_autonomous_run_0x1",
+      "object": "ExecutionReceipt",
+      "taskBoardId": "task_0xB0ARD",
+      "capabilityId": "cap_0xA11CE",
+      "riskRegistryId": "risk_0xSAFE",
+      "ptbPlanHash": "ptb_in_policy_autonomous_run_hash",
+      "mockDigest": "mock_digest_in_policy_autonomous_run",
+      "effectsHash": "effects_in_policy_autonomous_run_hash",
+      "executedAtMs": "mock_time_2026_05_23T00_00_00Z"
+    }
+  ],
+  "escalationStore": [
+    {
+      "id": "escalation_out_of_policy_escalation_0x1",
+      "object": "EscalationRequest",
+      "taskBoardId": "task_0xB0ARD",
+      "capabilityId": "cap_0xA11CE",
+      "blockedAction": "mock_rebalance",
+      "blockedAmountMist": 5000000,
+      "reason": "max_single_action_exceeded",
+      "requiredUserDecision": "approve_adjust_or_reject_exception",
+      "createdAtMs": "mock_time_2026_05_23T00_00_00Z"
+    },
+    {
+      "id": "escalation_stale_object_rejection_0x1",
+      "object": "EscalationRequest",
+      "taskBoardId": "task_0xB0ARD",
+      "capabilityId": "cap_0xA11CE",
+      "blockedAction": "mock_rebalance",
+      "blockedAmountMist": 2000000,
+      "reason": "stale_capability_version,stale_capability_digest",
+      "requiredUserDecision": "approve_adjust_or_reject_exception",
+      "createdAtMs": "mock_time_2026_05_23T00_00_00Z"
+    }
+  ],
+  "results": [
+    {
+      "scenario": "in_policy_autonomous_run",
+      "taskBoardRef": {
+        "id": "task_0xB0ARD",
+        "version": 12,
+        "digest": "dgst_task_12"
+      },
+      "capabilityRef": {
+        "id": "cap_0xA11CE",
+        "expectedVersion": 7,
+        "seenVersion": 7,
+        "expectedDigest": "dgst_cap_7",
+        "seenDigest": "dgst_cap_7"
+      },
+      "riskRegistryRef": {
+        "id": "risk_0xSAFE",
+        "version": 4,
+        "digest": "dgst_risk_4"
+      },
+      "risk": {
+        "passed": true,
+        "reasons": []
+      },
+      "ptbPlan": {
+        "ptbPlanHash": "ptb_in_policy_autonomous_run_hash",
+        "network": "mock-only",
+        "task": "in_policy_autonomous_run",
+        "inputs": [
+          {
+            "kind": "object",
+            "name": "agent_capability",
+            "id": "cap_0xA11CE",
+            "version": 7
+          },
+          {
+            "kind": "object",
+            "name": "shared_task_board",
+            "id": "task_0xB0ARD",
+            "version": 12
+          },
+          {
+            "kind": "object",
+            "name": "risk_registry",
+            "id": "risk_0xSAFE",
+            "version": 4
+          },
+          {
+            "kind": "pure",
+            "name": "amount_mist",
+            "value": 2000000
+          },
+          {
+            "kind": "pure",
+            "name": "target_strategy",
+            "value": "approved_low_risk_strategy_hash"
+          }
+        ],
+        "commands": [
+          "assert_policy_not_revoked(policy_0xA11CE)",
+          "assert_capability_version_digest(cap_0xA11CE, expected_version=7, seen_version=7)",
+          "assert_risk_registry_passed(risk_0xSAFE)",
+          "prepare_mock_rebalance(amount_mist=2000000, target=approved_low_risk_strategy_hash)",
+          "mint_execution_receipt(task_0xB0ARD, cap_0xA11CE, risk_0xSAFE)"
+        ],
+        "expectedEffects": [
+          "SharedTaskBoard.status becomes TASK_EXECUTED",
+          "ExecutionReceipt is created with mock digest and effects hash",
+          "No wallet, faucet, deploy, signature, or network transaction occurs"
+        ]
+      },
+      "receipt": {
+        "id": "receipt_in_policy_autonomous_run_0x1",
+        "object": "ExecutionReceipt",
+        "taskBoardId": "task_0xB0ARD",
+        "capabilityId": "cap_0xA11CE",
+        "riskRegistryId": "risk_0xSAFE",
+        "ptbPlanHash": "ptb_in_policy_autonomous_run_hash",
+        "mockDigest": "mock_digest_in_policy_autonomous_run",
+        "effectsHash": "effects_in_policy_autonomous_run_hash",
+        "executedAtMs": "mock_time_2026_05_23T00_00_00Z"
+      },
+      "escalationRequest": null,
+      "taskStatus": "TASK_EXECUTED"
+    },
+    {
+      "scenario": "out_of_policy_escalation",
+      "taskBoardRef": {
+        "id": "task_0xB0ARD",
+        "version": 12,
+        "digest": "dgst_task_12"
+      },
+      "capabilityRef": {
+        "id": "cap_0xA11CE",
+        "expectedVersion": 7,
+        "seenVersion": 7,
+        "expectedDigest": "dgst_cap_7",
+        "seenDigest": "dgst_cap_7"
+      },
+      "riskRegistryRef": {
+        "id": "risk_0xSAFE",
+        "version": 4,
+        "digest": "dgst_risk_4"
+      },
+      "risk": {
+        "passed": false,
+        "reasons": [
+          "max_single_action_exceeded"
+        ]
+      },
+      "ptbPlan": null,
+      "receipt": null,
+      "escalationRequest": {
+        "id": "escalation_out_of_policy_escalation_0x1",
+        "object": "EscalationRequest",
+        "taskBoardId": "task_0xB0ARD",
+        "capabilityId": "cap_0xA11CE",
+        "blockedAction": "mock_rebalance",
+        "blockedAmountMist": 5000000,
+        "reason": "max_single_action_exceeded",
+        "requiredUserDecision": "approve_adjust_or_reject_exception",
+        "createdAtMs": "mock_time_2026_05_23T00_00_00Z"
+      },
+      "taskStatus": "TASK_ESCALATED"
+    },
+    {
+      "scenario": "stale_object_rejection",
+      "taskBoardRef": {
+        "id": "task_0xB0ARD",
+        "version": 12,
+        "digest": "dgst_task_12"
+      },
+      "capabilityRef": {
+        "id": "cap_0xA11CE",
+        "expectedVersion": 7,
+        "seenVersion": 3,
+        "expectedDigest": "dgst_cap_7",
+        "seenDigest": "mismatch"
+      },
+      "riskRegistryRef": {
+        "id": "risk_0xSAFE",
+        "version": 4,
+        "digest": "dgst_risk_4"
+      },
+      "risk": {
+        "passed": false,
+        "reasons": [
+          "stale_capability_version",
+          "stale_capability_digest"
+        ]
+      },
+      "ptbPlan": null,
+      "receipt": null,
+      "escalationRequest": {
+        "id": "escalation_stale_object_rejection_0x1",
+        "object": "EscalationRequest",
+        "taskBoardId": "task_0xB0ARD",
+        "capabilityId": "cap_0xA11CE",
+        "blockedAction": "mock_rebalance",
+        "blockedAmountMist": 2000000,
+        "reason": "stale_capability_version,stale_capability_digest",
+        "requiredUserDecision": "approve_adjust_or_reject_exception",
+        "createdAtMs": "mock_time_2026_05_23T00_00_00Z"
+      },
+      "taskStatus": "TASK_ESCALATED"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+    "name":  "sui-autopilot",
+    "version":  "0.1.0",
+    "private":  true,
+    "description":  "Policy-bound DeFAI agent MVP for Sui Overflow 2026 Agentic Web.",
+    "scripts":  {
+                    "test":  "node src/policy_bound_defai_agent.test.js",
+                    "verify":  "node src/verify_demo_fixture.js",
+                    "testnet-proof":  "node src/run_sui_testnet_proof.mjs",
+                    "check":  "node src/verify_public_candidate.js"
+                },
+    "dependencies":  {
+                         "@mysten/sui":  "^2.17.0"
+                     }
+}

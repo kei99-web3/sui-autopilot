@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy-Bound DeFAI Operations Agent Local Policy Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "revoked",
+    "dailyBudgetLimitMist",
+    "maxSingleActionMist",
+    "allowedActions",
+    "allowedTargets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Sui-style AgentPolicy object id."
+    },
+    "revoked": {
+      "type": "boolean",
+      "description": "When true, no autonomous execution is allowed."
+    },
+    "dailyBudgetLimitMist": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum daily budget delegated to the agent in MIST."
+    },
+    "maxSingleActionMist": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum single autonomous action amount in MIST."
+    },
+    "allowedActions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Allowed action identifiers."
+    },
+    "allowedTargets": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Allowed target strategy hashes."
+    }
+  },
+  "additionalProperties": false
+}

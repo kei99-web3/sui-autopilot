@@ -1,0 +1,84 @@
+{
+    "project":  "Sui Autopilot",
+    "purpose":  "testnet proof that the MVP can create a real Sui transaction with object effects",
+    "network":  "sui-testnet",
+    "wallet":  {
+                   "type":  "ephemeral Ed25519 testnet wallet",
+                   "address":  "0xe4bc8e4b83574ecc47c818fdb46a96abb8e16bb7f07bfc6fd79460b98d94bdfb",
+                   "privateKeyStoredInGit":  false
+               },
+    "faucet":  {
+                   "host":  "https://faucet.testnet.sui.io",
+                   "response":  null
+               },
+    "gasBeforeTransaction":  [
+                                 {
+                                     "version":  "349181665",
+                                     "digest":  "GhsY6CDu3Bncxowtt5rCYN3pba3wo3Ha4MvGWRZB8dvs",
+                                     "balance":  "1000000000"
+                                 }
+                             ],
+    "transaction":  {
+                        "type":  "PTB split gas coin and transfer proof object back to same address",
+                        "digest":  "5kdintsqTbYFX6PbEebpPrVrgfsEJGPnT9PuoDgi1H3J",
+                        "status":  "success",
+                        "executionStatus":  {
+                                                "success":  true,
+                                                "error":  null
+                                            },
+                        "gasUsed":  {
+                                        "computationCost":  "1000000",
+                                        "storageCost":  "1976000",
+                                        "storageRebate":  "978120",
+                                        "nonRefundableStorageFee":  "9880"
+                                    },
+                        "changedObjects":  [
+                                               {
+                                                   "objectId":  "0x812a721d50424203aec3f9d38b310056f1c8e05458276aa7024296f92669d6fb",
+                                                   "inputState":  "Exists",
+                                                   "inputVersion":  "349181665",
+                                                   "inputDigest":  "GhsY6CDu3Bncxowtt5rCYN3pba3wo3Ha4MvGWRZB8dvs",
+                                                   "inputOwner":  {
+                                                                      "AddressOwner":  "0xe4bc8e4b83574ecc47c818fdb46a96abb8e16bb7f07bfc6fd79460b98d94bdfb",
+                                                                      "$kind":  "AddressOwner"
+                                                                  },
+                                                   "outputState":  "ObjectWrite",
+                                                   "outputVersion":  "349181666",
+                                                   "outputDigest":  "5ecQ7oGfu6YusxEBTmaKgJFuFGD5xtpXBcwEynacnQ5v",
+                                                   "outputOwner":  {
+                                                                       "AddressOwner":  "0xe4bc8e4b83574ecc47c818fdb46a96abb8e16bb7f07bfc6fd79460b98d94bdfb",
+                                                                       "$kind":  "AddressOwner"
+                                                                   },
+                                                   "idOperation":  "None"
+                                               },
+                                               {
+                                                   "objectId":  "0x9c3c29755b7ff56a14d48e97f2791e53a5512e863c58f3fc9356d15cb07e7614",
+                                                   "inputState":  "DoesNotExist",
+                                                   "inputVersion":  null,
+                                                   "inputDigest":  null,
+                                                   "inputOwner":  null,
+                                                   "outputState":  "ObjectWrite",
+                                                   "outputVersion":  "349181666",
+                                                   "outputDigest":  "DK2mfRArxsXFUe4Vv6Zw73uUHUdGUc8rdghruLwmsTkB",
+                                                   "outputOwner":  {
+                                                                       "AddressOwner":  "0xe4bc8e4b83574ecc47c818fdb46a96abb8e16bb7f07bfc6fd79460b98d94bdfb",
+                                                                       "$kind":  "AddressOwner"
+                                                                   },
+                                                   "idOperation":  "Created"
+                                               }
+                                           ],
+                        "unchangedSharedObjects":  [
+
+                                                   ],
+                        "balanceChanges":  [
+                                               {
+                                                   "coinType":  "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+                                                   "address":  "0xe4bc8e4b83574ecc47c818fdb46a96abb8e16bb7f07bfc6fd79460b98d94bdfb",
+                                                   "amount":  "-1997880"
+                                               }
+                                           ],
+                        "commandCount":  2
+                    },
+    "note":  "No mainnet action, DeepSurge registration, public repo, hosted URL, social post, or submission was performed.",
+    "createdAt":  "2026-05-24T07:00:40.258Z"
+}

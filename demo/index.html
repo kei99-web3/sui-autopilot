@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sui Autopilot: Policy-Bound DeFAI Agent</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5d6b76;
+      --line: #d9e1e7;
+      --paper: #fbfcfd;
+      --panel: #ffffff;
+      --cyan: #0f7c90;
+      --green: #2d7a46;
+      --amber: #a86500;
+      --red: #b33737;
+      --blue: #2457a6;
+      --soft-green: #ebf7ef;
+      --soft-amber: #fff3df;
+      --soft-red: #fae9e9;
+      --shadow: 0 16px 40px rgba(23, 32, 38, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+
+    .wrap {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .lang-switch a {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .lang-switch a.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    header {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.94), rgba(255,255,255,0.76)),
+        repeating-linear-gradient(0deg, #eef4f6 0, #eef4f6 1px, transparent 1px, transparent 42px),
+        repeating-linear-gradient(90deg, #eef4f6 0, #eef4f6 1px, transparent 1px, transparent 42px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 34px;
+      align-items: center;
+      padding: 48px 0 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .lead {
+      max-width: 780px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill.safe { border-color: #b8ddc4; background: var(--soft-green); color: var(--green); }
+    .pill.neutral { background: #f3f7f9; color: #33414a; }
+
+    .console, .proof-panel, .card, .rail-step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .console { overflow: hidden; }
+
+    .console-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #f3f7f9;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .console-body { padding: 16px; }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      padding: 11px;
+      background: #fff;
+      min-height: 84px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .stat strong { font-size: 20px; }
+
+    .queue {
+      display: grid;
+      gap: 10px;
+    }
+
+    .queue-item {
+      display: grid;
+      grid-template-columns: 94px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .tag.auto { color: var(--green); background: var(--soft-green); border-color: #b8ddc4; }
+    .tag.block { color: var(--red); background: var(--soft-red); border-color: #f0c6c6; }
+    .tag.gate { color: var(--red); background: var(--soft-red); border-color: #f0c6c6; }
+
+    main section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 820px;
+      margin-bottom: 26px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 17px; }
+
+    .demo-grid, .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .proof-panel { overflow: hidden; }
+
+    .proof-panel h3 {
+      margin: 0;
+      padding: 12px 14px;
+      background: #f3f7f9;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proof-row:last-child { border-bottom: 0; }
+
+    .proof-row span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .proof-row strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .timeline-item b { color: var(--cyan); }
+
+    .sui-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .rail-step {
+      padding: 13px;
+      min-height: 118px;
+      box-shadow: none;
+    }
+
+    .rail-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 17px;
+      min-height: 170px;
+      box-shadow: none;
+    }
+
+    .card p { color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f3f7f9;
+      color: #33414a;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+
+    .notice {
+      border-left: 5px solid var(--red);
+      background: var(--soft-red);
+      padding: 15px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .demo-grid, .two-col, .cards { grid-template-columns: 1fr; }
+      .sui-rail { grid-template-columns: 1fr 1fr; }
+      header { min-height: auto; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1180px); }
+      .lang-switch {
+        position: static;
+        padding: 12px;
+      }
+      h1 { font-size: 38px; }
+      .status-grid, .sui-rail { grid-template-columns: 1fr; }
+      .queue-item, .proof-row, .timeline-item { grid-template-columns: 1fr; }
+      th, td { font-size: 13px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="lang-switch" aria-label="Language versions">
+    <a href="agentops_approval_layer_pitch_demo.html">日本語</a>
+    <a class="active" href="agentops_approval_layer_pitch_demo_en_submission.html">English submission</a>
+  </nav>
+
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Sui Overflow 2026 / Agentic Web Core Track</p>
+        <h1>Sui Autopilot</h1>
+        <p class="lead">Sui Autopilot lets DAO and DeFi operators delegate a small treasury job to an AI agent, let it complete the job autonomously, and verify the result through Sui objects, PTBs, receipts, and a real testnet digest.</p>
+        <div class="hero-actions" aria-label="Submission status">
+          <span class="pill safe">AI completed a treasury task</span>
+          <span class="pill safe">Object + PTB + Receipt</span>
+          <span class="pill safe">Real testnet PTB proof</span>
+          <span class="pill neutral">Mainnet and submission not performed</span>
+        </div>
+      </div>
+
+      <aside class="console" aria-label="Autonomous run console preview">
+        <div class="console-top">
+          <span>Sui Autopilot Run</span>
+          <span>local simulation + sui testnet</span>
+        </div>
+        <div class="console-body">
+          <div class="status-grid">
+            <div class="stat"><span>Completed task</span><strong>2M MIST</strong></div>
+            <div class="stat"><span>Daily limit</span><strong>10M MIST</strong></div>
+            <div class="stat"><span>Receipt</span><strong>minted</strong></div>
+            <div class="stat"><span>Exceptions</span><strong>stopped</strong></div>
+          </div>
+          <div class="queue">
+            <div class="queue-item">
+              <span class="tag auto">AUTO</span>
+              <div><strong>Found</strong><p>A small idle 2M MIST treasury task.</p></div>
+            </div>
+            <div class="queue-item">
+              <span class="tag auto">AUTO</span>
+              <div><strong>Checked</strong><p>Object version, digest, budget, and target.</p></div>
+            </div>
+            <div class="queue-item">
+              <span class="tag auto">AUTO</span>
+              <div><strong>Completed</strong><p>Generated a PTB-style plan and ExecutionReceipt.</p></div>
+            </div>
+            <div class="queue-item">
+              <span class="tag block">STOPPED</span>
+              <div><strong>Protected</strong><p>Over-limit and stale-object paths become EscalationRequest objects.</p></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>60-second MVP demo</h2>
+          <p>The first judge-facing proof is simple: the agent completes one in-policy treasury operation, leaves a Sui-style object trail, and includes a real Sui testnet transaction digest.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="proof-panel">
+            <h3>Autonomous execution result</h3>
+            <div class="proof-row">
+              <span>Completed</span>
+              <strong>in-policy Sui treasury task executed</strong>
+            </div>
+            <div class="proof-row">
+              <span>Receipt</span>
+              <strong>receipt_in_policy_autonomous_run_0x1</strong>
+            </div>
+            <div class="proof-row">
+              <span>PTB hash</span>
+              <strong>ptb_in_policy_autonomous_run_hash</strong>
+            </div>
+            <div class="proof-row">
+              <span>Capability</span>
+              <strong>cap_0xA11CE / version 7 / dgst_cap_7</strong>
+            </div>
+            <div class="proof-row">
+              <span>Network mode</span>
+              <strong>local simulation + real Sui testnet proof</strong>
+            </div>
+            <div class="proof-row">
+              <span>Testnet digest</span>
+              <strong>5kdintsqTbYFX6PbEebpPrVrgfsEJGPnT9PuoDgi1H3J</strong>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <b>0-12s</b>
+              <div><strong>Delegate once</strong><p>The user grants bounded authority through an AgentCapability.</p></div>
+            </div>
+            <div class="timeline-item">
+              <b>12-32s</b>
+              <div><strong>Agents act</strong><p>Research selects the task. Risk checks policy, object freshness, budget, and target.</p></div>
+            </div>
+            <div class="timeline-item">
+              <b>32-45s</b>
+              <div><strong>Plan and receipt</strong><p>Execution emits a PTB-style command plan and ExecutionReceipt.</p></div>
+            </div>
+            <div class="timeline-item">
+              <b>45-60s</b>
+              <div><strong>Exceptions stop</strong><p>Over-limit and stale-capability paths become EscalationRequest objects.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="sui-rail" aria-label="Sui object proof flow">
+          <div class="rail-step"><span>1. Object authority</span><strong>AgentCapability</strong><p>Delegated AI authority becomes an object.</p></div>
+          <div class="rail-step"><span>2. Freshness check</span><strong>Version / Digest</strong><p>The agent cannot use stale authority.</p></div>
+          <div class="rail-step"><span>3. Inspectable action</span><strong>PTB Plan</strong><p>Execution is visible as ordered commands.</p></div>
+          <div class="rail-step"><span>4. Replayable proof</span><strong>Receipt Object</strong><p>The completed AI action can be tracked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three things judges should remember</h2>
+          <p>The top of the demo is structured to communicate the thesis in under one minute.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>AI completed it</h3>
+            <p>The agent completed an idle 2M MIST treasury task without another user click.</p>
+          </article>
+          <article class="card">
+            <h3>Sui proves it</h3>
+            <p>AgentCapability, version/digest, PTB plan, and receipt object make autonomy inspectable.</p>
+          </article>
+          <article class="card">
+            <h3>Exceptions stop</h3>
+            <p>Over-limit and stale-object paths produce EscalationRequest objects instead of receipts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Who uses it</h2>
+          <p>The MVP is framed as an operations product, not just infrastructure. It shows how future AI agents can safely handle routine Sui treasury work.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>DAO treasury operator</h3>
+            <p>Delegates small, repeatable treasury actions without approving every routine step.</p>
+          </article>
+          <article class="card">
+            <h3>DeFi agent builder</h3>
+            <p>Uses Sui objects and PTBs as the control plane for bounded autonomous execution.</p>
+          </article>
+          <article class="card">
+            <h3>Security reviewer</h3>
+            <p>Checks capability limits, object freshness, receipts, stopped exceptions, and testnet evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Why this is Sui-native</h2>
+          <p>AI autonomy needs state, authority, limits, and auditability. Sui's object model gives agents a native way to represent all four.</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sui element</th>
+              <th>How Sui Autopilot uses it</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Object ID / Version / Digest</td>
+              <td>Every capability and task reference includes object freshness proof.</td>
+              <td>Agents cannot silently act on stale or swapped state.</td>
+            </tr>
+            <tr>
+              <td>AgentCapability</td>
+              <td>The user's delegated authority is represented as a bounded object.</td>
+              <td>Autonomy can be scoped before execution instead of approved step by step.</td>
+            </tr>
+            <tr>
+              <td>SharedTaskBoard and RiskRegistry</td>
+              <td>Research, Risk, and Execution agents coordinate through shared state.</td>
+              <td>The workflow is agentic and inspectable, not just a chat response.</td>
+            </tr>
+            <tr>
+              <td>PTB-style plan</td>
+              <td>The autonomous action becomes ordered, reviewable commands.</td>
+              <td>Execution intent is visible before any future signature.</td>
+            </tr>
+            <tr>
+              <td>ExecutionReceipt / EscalationRequest</td>
+              <td>Success and blocked paths become explicit objects.</td>
+              <td>The outcome is replayable and auditable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <h2>Local proof package</h2>
+          <p>The core agent demo is local and replayable. A separate Sui testnet proof shows that the project can also execute a real PTB-style transaction and preserve digest-level evidence.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>policy_bound_defai_agent.js</code></td>
+                <td>Runs the local agent simulation.</td>
+              </tr>
+              <tr>
+                <td><code>demo_fixture.json</code></td>
+                <td>Fixed proof output for the demo.</td>
+              </tr>
+              <tr>
+                <td><code>verify_demo_fixture.js</code></td>
+                <td>Checks that the fixture matches the current engine.</td>
+              </tr>
+              <tr>
+                <td><code>verify_public_candidate.js</code></td>
+                <td>Checks the bundled public repo candidate for required files, sanitized proof metadata, and parent-project path leaks.</td>
+              </tr>
+              <tr>
+                <td><code>move_like_agentops_defai_ops.move</code></td>
+                <td>Move-like local design artifact for the Sui object model.</td>
+              </tr>
+              <tr>
+                <td><code>sui_testnet_proof.json</code></td>
+                <td>Real Sui testnet proof with transaction digest, changed objects, and gas usage.</td>
+              </tr>
+              <tr>
+                <td><code>run_sui_testnet_proof.mjs</code></td>
+                <td>Re-runnable testnet proof runner for faucet funding and PTB execution.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ok">
+          Testnet proof completed. No mainnet action, public hosting, social posting, DeepSurge registration, or final submission has been performed.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Real Sui testnet proof</h2>
+          <p>The MVP includes a concrete testnet transaction to show that the proof path is not only a mock. It uses a testnet wallet and testnet SUI only.</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Proof field</th>
+              <th>Value</th>
+              <th>Why judges should care</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Network</td>
+              <td>Sui testnet</td>
+              <td>Shows real Sui execution without touching mainnet funds.</td>
+            </tr>
+            <tr>
+              <td>Transaction digest</td>
+              <td>5kdintsqTbYFX6PbEebpPrVrgfsEJGPnT9PuoDgi1H3J</td>
+              <td>Gives reviewers an auditable on-chain reference.</td>
+            </tr>
+            <tr>
+              <td>PTB action</td>
+              <td>Split gas coin and transfer the proof object back to the same address</td>
+              <td>Demonstrates object mutation, object creation, and gas accounting.</td>
+            </tr>
+            <tr>
+              <td>Changed objects</td>
+              <td>1 mutated gas object, 1 created proof coin object</td>
+              <td>Connects the pitch to Sui's object-centric execution model.</td>
+            </tr>
+            <tr>
+              <td>Gas delta</td>
+              <td>-1,997,880 MIST</td>
+              <td>Shows the proof captured execution cost, not just a UI claim.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Sui Autopilot / English submission draft. Local simulation plus Sui testnet proof; no public submission or mainnet execution performed.</div>
+  </footer>
+</body>
+</html>
